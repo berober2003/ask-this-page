@@ -1,0 +1,10 @@
+{%- layout none -%}
+# {{ product.title }}
+
+> {{ product.description | strip_html | strip_newlines | truncate: 220 }}
+
+_{{ shop.name }} · {{ shop.url }}{{ product.url }}_
+
+---
+
+{{ product.description | strip_html | strip }}

@@ -1,0 +1,18 @@
+---
+// src/components/AskThisPage.astro
+// Needs public/ask-this-page.js (copy src/ask-this-page.js from the kit).
+interface Props {
+  title: string;
+  summary: string;
+  markdownUrl: string; // absolute, e.g. https://example.com/blog/my-post.md
+  pageUrl: string;
+  author?: string;
+}
+const config = { ...Astro.props, prompts: [{ id: "summarize" }, { id: "apply" }], display: "contents" };
+// Escape "<" so a title containing "</script>" can't close the tag.
+const json = JSON.stringify(config).replace(/</g, "\\u003c");
+---
+
+<span class="ask-this-page" style="display: contents"></span>
+<script type="application/json" data-ask-this-page data-target=".ask-this-page" set:html={json} is:inline />
+<script is:inline src="/ask-this-page.js" defer></script>

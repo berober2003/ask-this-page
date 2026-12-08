@@ -1,0 +1,19 @@
+{%- comment -%}
+  snippets/ask-this-page.liquid
+  Render on a product page: {% render 'ask-this-page' %}
+  Needs assets/ask-this-page.js (the kit's src/ask-this-page.js).
+{%- endcomment -%}
+{%- if product -%}
+  {%- assign atp_summary = product.description | strip_html | strip_newlines | truncate: 220 -%}
+  <div class="ask-this-page"></div>
+  <script type="application/json" data-ask-this-page data-target=".ask-this-page">
+    {
+      "title": {{ product.title | json }},
+      "summary": {{ atp_summary | json }},
+      "markdownUrl": {{ product.url | append: '?view=md' | prepend: shop.url | json }},
+      "pageUrl": {{ product.url | prepend: shop.url | json }},
+      "prompts": [{ "id": "summarize" }, { "id": "apply" }]
+    }
+  </script>
+  <script src="{{ 'ask-this-page.js' | asset_url }}" defer></script>
+{%- endif -%}

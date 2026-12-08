@@ -1,0 +1,11 @@
+---
+// In your post layout, next to the title:
+import AskThisPage from "../components/AskThisPage.astro";
+const { title, description, slug } = Astro.props;
+---
+<AskThisPage
+  title={title}
+  summary={description}
+  markdownUrl={`https://example.com/blog/${slug}.md`}
+  pageUrl={`https://example.com/blog/${slug}/`}
+/>

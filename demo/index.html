@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask This Page demo</title>
+<style>
+  :root { --paper:#faf8f4; --ink:#1d1b18; --line:#d9d3c7; --accent:#b4531f; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.65 Georgia, serif; }
+  main { max-width:660px; margin:0 auto; padding:48px 16px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  .dek { color:#5b564d; margin:0 0 20px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; font:12px/1 ui-monospace, Menlo, monospace; }
+  .row a.dl { border:1px solid var(--line); border-radius:6px; padding:8px 11px; color:inherit; text-decoration:none; text-transform:uppercase; letter-spacing:.04em; display:flex; align-items:center; }
+  .row a.dl:hover { color:var(--accent); }
+  #ask { display: contents; }
+  /* The kit reads these three custom properties and inherits the rest. */
+  .row { --atp-line: var(--line); --atp-accent: var(--accent); --atp-font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Five things a page can do now</h1>
+  <p class="dek">A page used to have one use. You read it. That changed quietly this year.</p>
+
+  <div class="row">
+    <a class="dl" href="article.md" download>Download .md</a>
+    <span id="ask"></span>
+  </div>
+
+  <script type="application/json" data-ask-this-page data-target="#ask">
+  {
+    "title": "Five things a page can do now",
+    "summary": "A page can be read, listened to, watched, downloaded as markdown, summarized by an AI, and applied to the reader's own situation.",
+    "markdownUrl": "article.md",
+    "author": "Demo Author",
+    "display": "contents"
+  }
+  </script>
+
+  <p>You can listen to this page. You can watch a short version of it. You can download it as plain markdown and drop it into whatever you work in.</p>
+  <p>Then there are the two uses that came with AI. You can ask an assistant for the gist, or you can ask it to apply the page to your own situation, which works only if the assistant asks you about that situation first.</p>
+  <p>The buttons above are the last two. Each one opens an AI with a prompt already typed: the page title, a one-line summary, and a link to the markdown copy, so the assistant can work even if it can't open this page.</p>
+</main>
+<script src="../src/ask-this-page.js"></script>
+</body>
+</html>
