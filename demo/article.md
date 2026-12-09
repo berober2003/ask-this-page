@@ -1,6 +1,6 @@
 # Five things a page can do now
 
-> A page used to have one use. You read it. That changed quietly this year.
+> A page used to have one use. You read it.
 
 You can listen to this page. You can watch a short version of it. You can download it as plain markdown and drop it into whatever you work in.
 
